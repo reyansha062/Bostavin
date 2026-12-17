@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bostavin Translator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0f19;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1rem;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+    h1 span { color: #f5b041; }
+    .subtitle {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .subtitle span { color: #f5b041; }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .clear-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .clear-btn:hover { color: #f1f5f9; }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      background: #060a14;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      color: #f1f5f9;
+      font-size: 1.05rem;
+      padding: 0.9rem 1rem;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { border-color: #f5b041; }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .presets span { font-size: 0.8rem; color: #64748b; }
+    .chip {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .chip:hover { border-color: #f5b041; color: #f5b041; }
+    .velari-out {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      color: #f5b041;
+      margin: 0.3rem 0 1.25rem;
+      word-break: break-word;
+      min-height: 2rem;
+    }
+    .script-box {
+      background: #060a14;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    .actions { display: flex; gap: 0.4rem; align-items: center; }
+    .btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .btn.active {
+      background: rgba(245, 176, 65, 0.15);
+      border-color: #f5b041;
+      color: #f5b041;
+    }
+    .velin-out {
+      font-size: 2rem;
+      line-height: 1.7;
+      margin-top: 0.9rem;
+      word-break: break-word;
+      min-height: 3.2rem;
+      letter-spacing: 0.12em;
+    }
+    .vowel { color: #f5b041; }
+    .numeral { color: #38bdf8; }
+    .stacked { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .stack-unit {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 1.2rem;
+    }
+    .stack-vowel { font-size: 1rem; color: #f5b041; line-height: 1; height: 1.1rem; }
+    .stack-cons { font-size: 1.85rem; line-height: 1.1; }
+    .ref-title {
+      margin: 2rem 0 0.8rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 0.5rem;
+    }
+    .tile {
+      background: #060a14;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 0.55rem 0.25rem;
+      text-align: center;
+    }
+    .tile .g { font-size: 1.35rem; margin-bottom: 0.15rem; }
+    .tile .l { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; }
+    .tile .w { font-size: 0.65rem; color: #64748b; margin-top: 0.1rem; }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <h1><span>Bostavin</span> Translator</h1>
+  <p class="subtitle">Type English, Bostavin, or numbers below to watch them transform live into 26 <span>Bostavin</span> letters and 10 numerals (0–9).</p>
+
+  <!-- Main Translator Card -->
+  <div class="card">
+    <div class="row">
+      <label for="input">English or Bostavin Input</label>
+      <button class="clear-btn" type="button" onclick="clearText()">Clear</button>
+    </div>
+    <textarea id="input" placeholder="Type English, Bostavin, or numbers here..."></textarea>
+
+    <!-- Preset Buttons -->
+    <div class="presets">
+      <span>Try:</span>
+      <button class="chip" type="button" onclick="setText('hello')">hello</button>
+      <button class="chip" type="button" onclick="setText('i see stars.')">i see stars.</button>
+      <button class="chip" type="button" onclick="setText('good light')">good light</button>
+      <button class="chip" type="button" onclick="setText('friend?')">friend?</button>
+      <button class="chip" type="button" onclick="setText('dark night')">dark night</button>
+      <button class="chip" type="button" onclick="setText('2026')">2026</button>
+      <button class="chip" type="button" onclick="setText('7 stars')">7 stars</button>
+    </div>
+
+    <!-- Bostavin Translation Output -->
+    <label>Bostavin Translation</label>
+    <div id="bostavinOut" class="velari-out"></div>
+
+    <!-- Bostavin Script Output -->
+    <div class="script-box">
+      <div class="row">
+        <label>Bostavin Script (26 Letters &amp; 0–9 Numerals)</label>
+        <div class="actions">
+          <button id="inlineBtn" class="btn active" type="button" onclick="setMode('inline')">Inline</button>
+          <button id="stackedBtn" class="btn" type="button" onclick="setMode('stacked')">Stacked Poetic</button>
+          <button class="btn" type="button" onclick="copyBostavin(this)">Copy</button>
+        </div>
+      </div>
+      <div id="bostavinScriptOut" class="velin-out"></div>
+    </div>
+
+    <!-- Reference Grid: 26 Letters -->
+    <div class="ref-title">Complete 26-Letter Bostavin Alphabet</div>
+    <div id="refGrid" class="grid"></div>
+
+    <!-- Reference Grid: 10 Numerals -->
+    <div class="ref-title">Bostavin Numerals (0–9)</div>
+    <div id="numGrid" class="num-grid"></div>
+  </div>
+
+  <script>
+    const VOWELS = new Set(["a", "e", "i", "o", "u"]);
+    const DIGITS = new Set(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]);
+
+    // Complete 26-letter Bostavin alphabet + 10 numerals mapping
+    const BOSTAVIN_ALPHABET = {
+      a: "⌒", e: "◡", i: "˙", o: "◎", u: "∿",
+      b: "ɓ", c: "☾", d: "☽", f: "⨍", g: "⟁",
+      h: "ħ", j: "⌡", k: "∠", l: "∣", m: "⍵",
+      n: "⊓", p: "⟐", q: "⊗", r: "⌈", s: "∫",
+      t: "⊤", v: "⌵", w: "⨈", x: "⨉", y: "⋎", z: "ζ",
+      "0": "◌", "1": "╹", "2": "≍", "3": "⫠", "4": "⧖",
+      "5": "⟠", "6": "◬", "7": "⟋", "8": "⧝", "9": "◒",
+      ".": "·", "?": "°", " ": " "
+    };
+
+    const NUMERAL_WORDS = {
+      "0": "zera", "1": "una", "2": "duna", "3": "trena", "4": "kvara",
+      "5": "sena", "6": "lona", "7": "vana", "8": "ora", "9": "nera"
+    };
+
+    // Built-in English-to-Bostavin dictionary
+    const DICT = {
+      i: "mi", me: "mi", you: "ti", he: "vo", she: "vo", they: "vo",
+      star: "sela", stars: "selan", light: "luma", sun: "luma",
+      water: "nara", rain: "nara", home: "toma", house: "toma",
+      friend: "kora", speak: "vora", see: "nava", love: "sova",
+      like: "sova", go: "mira", good: "vel", beautiful: "vel",
+      dark: "zaro", night: "zaro", hello: "vel luma"
+    };
+
+    let mode = "inline";
+    let plainBostavin = "";
+
+    function translateToBostavin(text) {
+      return text.toLowerCase().split(/\s+/).filter(Boolean).map(word => {
+        const m = word.match(/^([a-z]+)(.*)$/);
+        if (!m) return word;
+        return (DICT[m[1]] || m[1]) + m[2];
+      }).join(" ");
+    }
+
+    function render() {
+      const raw = document.getElementById("input").value;
+      const bostavin = translateToBostavin(raw);
+      document.getElementById("bostavinOut").textContent = bostavin;
+
+      const out = document.getElementById("bostavinScriptOut");
+      plainBostavin = Array.from(bostavin).map(ch => BOSTAVIN_ALPHABET[ch] ?? ch).join(" ");
+
+      if (mode === "inline") {
+        out.className = "velin-out";
+        out.innerHTML = Array.from(bostavin).map(ch => {
+          const glyph = BOSTAVIN_ALPHABET[ch] ?? ch;
+          if (ch === " ") return "&nbsp;&nbsp;";
+          if (VOWELS.has(ch)) return `<span class="vowel">${glyph}</span>`;
+          if (DIGITS.has(ch)) return `<span class="numeral">${glyph}</span>`;
+          return glyph;
+        }).join(" ");
+      } else {
+        out.className = "velin-out stacked";
+        const chars = Array.from(bostavin);
+        let html = "";
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          if (ch === " ") {
+            html += `<span style="width:1rem"></span>`;
+            continue;
+          }
+          if (DIGITS.has(ch)) {
+            html += `<span class="stack-unit"><span class="stack-vowel">&nbsp;</span><span class="stack-cons numeral">${BOSTAVIN_ALPHABET[ch]}</span></span>`;
+          } else if (VOWELS.has(ch)) {
+            html += `<span class="stack-unit"><span class="stack-vowel">${BOSTAVIN_ALPHABET[ch]}</span><span class="stack-cons">&nbsp;</span></span>`;
+          } else {
+            const next = chars[i + 1];
+            const top = next && VOWELS.has(next) ? (i++, BOSTAVIN_ALPHABET[next]) : "&nbsp;";
+            html += `<span class="stack-unit"><span class="stack-vowel">${top}</span><span class="stack-cons">${BOSTAVIN_ALPHABET[ch] ?? ch}</span></span>`;
+          }
+        }
+        out.innerHTML = html;
+      }
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById("inlineBtn").classList.toggle("active", m === "inline");
+      document.getElementById("stackedBtn").classList.toggle("active", m === "stacked");
+      render();
+    }
+
+    function setText(t) {
+      document.getElementById("input").value = t;
+      render();
+    }
+
+    function clearText() {
+      setText("");
+    }
+
+    function copyBostavin(btn) {
+      if (!plainBostavin) return;
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = plainBostavin;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+      } catch (err) {
+        console.error("Copy failed:", err);
+      }
+    }
+
+    // Build complete 26-letter reference grid
+    const refGrid = document.getElementById("refGrid");
+    "abcdefghijklmnopqrstuvwxyz".split("").forEach(letter => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      const cls = VOWELS.has(letter) ? "g vowel" : "g";
+      tile.innerHTML = `<div class="${cls}">${BOSTAVIN_ALPHABET[letter]}</div><div class="l">${letter}</div>`;
+      refGrid.appendChild(tile);
+    });
+
+    // Build Bostavin numerals (0-9) reference grid
+    const numGrid = document.getElementById("numGrid");
+    "0123456789".split("").forEach(digit => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.innerHTML = `<div class="g numeral">${BOSTAVIN_ALPHABET[digit]}</div><div class="l">${digit}</div><div class="w">${NUMERAL_WORDS[digit]}</div>`;
+      numGrid.appendChild(tile);
+    });
+
+    document.getElementById("input").addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
